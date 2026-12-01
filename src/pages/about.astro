@@ -1,6 +1,7 @@
 ---
 import Welcome from "../components/Welcome.astro";
 import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -19,6 +20,10 @@ const skills = ["HTML", "CSS", "JavaScript"];
 const happy = true;
 const finished = false;
 const goal = 3;
+
+const skillColor = "crimson";
+const fontWeight = "bold";
+const textCase = "uppercase";
 ---
 
 <Layout>
@@ -38,11 +43,23 @@ const goal = 3;
     <p>
         My skills are:{" "}
         {skills.map((skill) => (
-            <li>{skill}</li>
+            <li class='skill'>{skill}</li>
         ))}
     </p>
 
     {happy && <p>I am happy!</p>}
     {finished && <p>I have finished my tasks!</p>}
     {goal === 3 ? <p>My goal is 3!</p> : <p>My goal is not 3.</p>}
+
+    <style define:vars={{ skillColor, fontWeight, textCase }}>
+        h1 {
+            color: purple;
+            font-size: 4rem;
+        }
+        .skill {
+            color: var(--skillColor);
+            font-weight: var(--fontWeight);
+            text-transform: var(--textCase);
+        }
+    </style>
 </Layout>
